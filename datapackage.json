@@ -1,0 +1,849 @@
+{
+  "name": "england-wales-prison-population",
+  "title": "England and Wales Prison Population",
+  "description": "People in prison in England and Wales against the places usable for them, week by week since 2010, with yearly averages since 1900. In December 2026 prisons held about 86,000 people and had 2,900 spare places.",
+  "keywords": [
+    "prison population england and wales",
+    "uk prison population",
+    "prison capacity",
+    "prison overcrowding",
+    "spare prison places",
+    "women in prison",
+    "useable operational capacity",
+    "ministry of justice",
+    "prison statistics uk"
+  ],
+  "status": "monitored",
+  "licenses": [
+    {
+      "name": "OGL-UK-3.0",
+      "path": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+      "title": "Open Government Licence v3.0"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Ministry of Justice and HM Prison and Probation Service, Prison population: weekly estate figures",
+      "path": "https://www.gov.uk/government/publications/prison-population-weekly-estate-figures-2026"
+    },
+    {
+      "title": "Ministry of Justice, Offender management statistics quarterly: annual prison population tables",
+      "path": "https://www.gov.uk/government/collections/offender-management-statistics-quarterly"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "weekly",
+    "workflow": ".github/workflows/update.yml",
+    "maxLagDays": 28,
+    "gate": {
+      "minRows": 855,
+      "key": "date",
+      "maxKeyLoss": 0,
+      "dateField": "date",
+      "resources": {
+        "data/fridays_2023_2024.csv": {
+          "minRows": 51,
+          "key": "date",
+          "maxKeyLoss": 0,
+          "dateField": "date"
+        },
+        "data/yearly.csv": {
+          "minRows": 126,
+          "key": "year",
+          "maxKeyLoss": 0,
+          "dateField": "year"
+        }
+      }
+    }
+  },
+  "resources": [
+    {
+      "path": "data/weekly.csv",
+      "name": "weekly",
+      "title": "People in prison and usable places, week by week since 2010",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "date"
+        ],
+        "fields": [
+          {
+            "name": "date",
+            "type": "date",
+            "description": "The Friday (to 20 October 2023) or Monday (since 23 October 2023) the figures are for."
+          },
+          {
+            "name": "population",
+            "type": "integer",
+            "description": "People held in prison, sentenced or on remand.",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "usable_capacity",
+            "type": "integer",
+            "description": "Places the prison service says it can use: what every prison can safely hold, less the operating margin. The Ministry calls it Useable Operational Capacity.",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "spare_places",
+            "type": "integer",
+            "description": "Usable capacity minus population. The Ministry calls it headroom.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "operating_margin",
+            "type": "integer",
+            "description": "Places taken off capacity because they cannot be used on any given day. Set by the Ministry and changed several times. Blank where not known.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "male",
+            "type": "integer",
+            "description": "Men and boys in prison.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "female",
+            "type": "integer",
+            "description": "Women in prison.",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "adult_male",
+            "type": "integer",
+            "description": "Men in the adult male estate. From October 2023.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "youth_estate",
+            "type": "integer",
+            "description": "People in young offender institutions for boys aged 15 to 17, run by the Youth Custody Service; a few are 18 or over. Also counted in male. From October 2023.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "usable_capacity_adult_male",
+            "type": "integer",
+            "description": "Usable capacity of the adult male estate. From October 2023.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "usable_capacity_female",
+            "type": "integer",
+            "description": "Usable capacity of the women's estate. From October 2023.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "usable_capacity_youth_estate",
+            "type": "integer",
+            "description": "Usable capacity of the young offender institutions for boys. From October 2023.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "removal_centre_population",
+            "type": "integer",
+            "description": "People in immigration removal centres run by the prison service, included in population. Given from April 2011 to July 2021.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "removal_centre_capacity",
+            "type": "integer",
+            "description": "Usable capacity of those immigration removal centres, included in usable_capacity. Given from April 2011 to July 2021.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "from_later_bulletin",
+            "type": "string",
+            "description": "yes if the week's own bulletin is not on gov.uk or was for another day, so the figures come from the comparison in a later bulletin; otherwise no.",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "yes",
+                "no"
+              ]
+            }
+          },
+          {
+            "name": "bulletin_url",
+            "type": "string",
+            "description": "The bulletin the figures were read from.",
+            "constraints": {
+              "required": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "path": "data/yearly.csv",
+      "name": "yearly",
+      "title": "Average number of people in prison, year by year since 1900",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "year"
+        ],
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Calendar year."
+          },
+          {
+            "name": "population",
+            "type": "integer",
+            "description": "Average number of people in prison: the mean of the 12 month-end figures.",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "male",
+            "type": "integer",
+            "description": "Average number of men and boys.",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "female",
+            "type": "integer",
+            "description": "Average number of women.",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "female_percent",
+            "type": "number",
+            "description": "Women as a percentage of all people in prison.",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "path": "data/fridays_2023_2024.csv",
+      "name": "fridays_2023_2024",
+      "title": "Friday figures first published for October 2023 to October 2024",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "date"
+        ],
+        "fields": [
+          {
+            "name": "date",
+            "type": "date",
+            "description": "Friday the figures are for."
+          },
+          {
+            "name": "population",
+            "type": "integer",
+            "description": "People held in prison, sentenced or on remand.",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "usable_capacity",
+            "type": "integer",
+            "description": "Places the prison service says it can use: what every prison can safely hold, less the operating margin. The Ministry calls it Useable Operational Capacity.",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "spare_places",
+            "type": "integer",
+            "description": "Usable capacity minus population. The Ministry calls it headroom.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "operating_margin",
+            "type": "integer",
+            "description": "Places taken off capacity because they cannot be used on any given day. Set by the Ministry and changed several times. Blank where not known.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "male",
+            "type": "integer",
+            "description": "Men and boys in prison.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "female",
+            "type": "integer",
+            "description": "Women in prison.",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "bulletin_url",
+            "type": "string",
+            "description": "The bulletin the figures were read from.",
+            "constraints": {
+              "required": true
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "population-against-capacity",
+      "title": "Prisons in England and Wales had about 2,900 spare places in December 2026, up from 700 in September 2024",
+      "description": "People in prison (black) and usable places (grey), weekly. On 9 September 2024 the population hit 88,900, the highest here, with about 700 places spare. The gap was narrower still in March 2014, at about 270. Numbers usually dip around Christmas. Usable places leave out a margin that has changed over time. Source: Ministry of Justice.",
+      "resources": [
+        "weekly"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 380,
+        "transform": [
+          {
+            "calculate": "isDate(datum.date) ? datum.date : toDate(datum.date)",
+            "as": "d"
+          },
+          {
+            "calculate": "toNumber(datum.population)",
+            "as": "p"
+          },
+          {
+            "calculate": "toNumber(datum.usable_capacity)",
+            "as": "c"
+          },
+          {
+            "calculate": "datum.c - datum.p",
+            "as": "s"
+          },
+          {
+            "joinaggregate": [
+              {
+                "op": "max",
+                "field": "d",
+                "as": "last"
+              }
+            ]
+          }
+        ],
+        "encoding": {
+          "x": {
+            "field": "d",
+            "type": "temporal",
+            "title": null,
+            "scale": {
+              "type": "utc"
+            },
+            "axis": {
+              "format": "%Y",
+              "tickCount": {
+                "interval": "year",
+                "step": 2
+              },
+              "grid": false,
+              "labelFlush": false
+            }
+          }
+        },
+        "layer": [
+          {
+            "mark": {
+              "type": "area",
+              "color": "#dfe2e7",
+              "opacity": 0.8
+            },
+            "encoding": {
+              "y": {
+                "field": "p",
+                "type": "quantitative",
+                "title": "People, or places (axis starts at 76,000)",
+                "scale": {
+                  "domainMin": 76000,
+                  "zero": false,
+                  "nice": true
+                },
+                "axis": {
+                  "format": ",d",
+                  "tickCount": 6,
+                  "domain": false,
+                  "tickSize": 0
+                }
+              },
+              "y2": {
+                "field": "c"
+              }
+            }
+          },
+          {
+            "mark": {
+              "type": "line",
+              "color": "#8b929d",
+              "strokeWidth": 2
+            },
+            "encoding": {
+              "y": {
+                "field": "c",
+                "type": "quantitative"
+              }
+            }
+          },
+          {
+            "mark": {
+              "type": "line",
+              "color": "#111827",
+              "strokeWidth": 2
+            },
+            "encoding": {
+              "y": {
+                "field": "p",
+                "type": "quantitative"
+              },
+              "tooltip": [
+                {
+                  "field": "d",
+                  "type": "temporal",
+                  "title": "Date",
+                  "format": "%-d %B %Y"
+                },
+                {
+                  "field": "p",
+                  "type": "quantitative",
+                  "title": "People in prison",
+                  "format": ","
+                },
+                {
+                  "field": "c",
+                  "type": "quantitative",
+                  "title": "Usable places",
+                  "format": ","
+                },
+                {
+                  "field": "s",
+                  "type": "quantitative",
+                  "title": "Spare places",
+                  "format": ","
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "utcFormat(datum.d, '%Y-%m-%d') === '2012-11-02'"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "fontSize": 12,
+              "text": "Usable places",
+              "color": "#5b6270",
+              "dy": -10,
+              "align": "center",
+              "fontWeight": "bold"
+            },
+            "encoding": {
+              "y": {
+                "field": "c",
+                "type": "quantitative"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "utcFormat(datum.d, '%Y-%m-%d') === '2019-01-04'"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "fontSize": 12,
+              "text": "People in prison",
+              "color": "#111827",
+              "dy": 20,
+              "align": "center",
+              "fontWeight": "bold"
+            },
+            "encoding": {
+              "y": {
+                "field": "p",
+                "type": "quantitative"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "utcFormat(datum.d, '%Y-%m-%d') === '2024-09-09'"
+              }
+            ],
+            "mark": {
+              "type": "point",
+              "filled": true,
+              "size": 55,
+              "color": "#2563eb",
+              "opacity": 1
+            },
+            "encoding": {
+              "y": {
+                "field": "p",
+                "type": "quantitative"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.d === datum.last"
+              },
+              {
+                "calculate": "utcFormat(datum.d, '%-d %b %Y') + ':|' + format(round(datum.s / 100) * 100, ',') + ' spare places'",
+                "as": "lab"
+              },
+              {
+                "calculate": "split(datum.lab, '|')",
+                "as": "lines"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "fontSize": 12,
+              "color": "#111827",
+              "dy": 34,
+              "align": "right",
+              "dx": 2,
+              "lineHeight": 15
+            },
+            "encoding": {
+              "y": {
+                "field": "p",
+                "type": "quantitative"
+              },
+              "text": {
+                "field": "lines"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.d === datum.last"
+              }
+            ],
+            "mark": {
+              "type": "point",
+              "filled": true,
+              "size": 45,
+              "color": "#111827",
+              "opacity": 1
+            },
+            "encoding": {
+              "y": {
+                "field": "p",
+                "type": "quantitative"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "utcFormat(datum.d, '%Y-%m-%d') === '2024-09-09'"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "fontSize": 12,
+              "text": [
+                "9 Sept 2024:",
+                "700 spare places"
+              ],
+              "color": "#2563eb",
+              "dy": -28,
+              "align": "right",
+              "dx": 8,
+              "lineHeight": 15
+            },
+            "encoding": {
+              "y": {
+                "field": "c",
+                "type": "quantitative"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "prison-population-since-1900",
+      "title": "The prison population of England and Wales has almost doubled since 1993, to about 87,000",
+      "description": "Average number of people in prison in each year since 1900. It was about 17,400 in 1900, fell to a low of 9,200 in 1918, and reached 44,600 in 1993 before the climb to 87,300 in 2025, the highest yearly average on record. The figures are counts, not adjusted for the growth of the population as a whole. Source: Ministry of Justice.",
+      "resources": [
+        "yearly"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 360,
+        "transform": [
+          {
+            "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+            "as": "y"
+          },
+          {
+            "calculate": "toNumber(datum.population)",
+            "as": "p"
+          },
+          {
+            "calculate": "toNumber(datum.female)",
+            "as": "f"
+          },
+          {
+            "joinaggregate": [
+              {
+                "op": "max",
+                "field": "y",
+                "as": "last"
+              }
+            ]
+          },
+          {
+            "calculate": "datum.y + ': ' + format(round(datum.p / 100) * 100, ',')",
+            "as": "lab"
+          }
+        ],
+        "encoding": {
+          "x": {
+            "field": "y",
+            "type": "quantitative",
+            "title": null,
+            "scale": {
+              "domainMin": 1900,
+              "nice": false,
+              "zero": false
+            },
+            "axis": {
+              "format": "d",
+              "values": [
+                1900,
+                1920,
+                1940,
+                1960,
+                1980,
+                2000,
+                2020,
+                2040
+              ],
+              "grid": false
+            }
+          }
+        },
+        "layer": [
+          {
+            "mark": {
+              "type": "area",
+              "color": "#eef0f3"
+            },
+            "encoding": {
+              "y": {
+                "field": "p",
+                "type": "quantitative",
+                "title": "People in prison, average for the year",
+                "scale": {
+                  "domain": [
+                    0,
+                    100000
+                  ],
+                  "nice": false
+                },
+                "axis": {
+                  "format": ",d",
+                  "tickCount": 5,
+                  "domain": false,
+                  "tickSize": 0
+                }
+              }
+            }
+          },
+          {
+            "mark": {
+              "type": "line",
+              "color": "#111827",
+              "strokeWidth": 2.5
+            },
+            "encoding": {
+              "y": {
+                "field": "p",
+                "type": "quantitative"
+              },
+              "tooltip": [
+                {
+                  "field": "y",
+                  "type": "quantitative",
+                  "title": "Year",
+                  "format": "d"
+                },
+                {
+                  "field": "p",
+                  "type": "quantitative",
+                  "title": "People in prison",
+                  "format": ","
+                },
+                {
+                  "field": "f",
+                  "type": "quantitative",
+                  "title": "of whom women",
+                  "format": ","
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.y === 1918 || datum.y === 1993 || datum.y === datum.last"
+              }
+            ],
+            "mark": {
+              "type": "point",
+              "filled": true,
+              "size": 50,
+              "color": "#111827",
+              "opacity": 1
+            },
+            "encoding": {
+              "y": {
+                "field": "p",
+                "type": "quantitative"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.y === 1918"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "fontSize": 12,
+              "dy": 17,
+              "dx": 2,
+              "align": "left",
+              "color": "#111827"
+            },
+            "encoding": {
+              "y": {
+                "field": "p",
+                "type": "quantitative"
+              },
+              "text": {
+                "field": "lab"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.y === 1993"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "fontSize": 12,
+              "dy": 18,
+              "dx": 4,
+              "align": "left",
+              "color": "#111827"
+            },
+            "encoding": {
+              "y": {
+                "field": "p",
+                "type": "quantitative"
+              },
+              "text": {
+                "field": "lab"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.y === datum.last"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "fontSize": 12,
+              "dy": -14,
+              "align": "right",
+              "dx": 6,
+              "color": "#111827"
+            },
+            "encoding": {
+              "y": {
+                "field": "p",
+                "type": "quantitative"
+              },
+              "text": {
+                "field": "lab"
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

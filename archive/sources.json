@@ -1,0 +1,27 @@
+{
+  "retrieved": "2026-12-23",
+  "userAgent": "datahub-commons-refresh/1.0 (+https://github.com/datasets)",
+  "pages": [
+    "https://www.gov.uk/api/content/government/publications/prison-population-weekly-estate-figures-2026",
+    "https://www.gov.uk/api/content/government/statistics/offender-management-statistics-quarterly-january-to-march-2026"
+  ],
+  "files": [
+    {
+      "name": "weekly bulletin 2026-12-21",
+      "url": "https://assets.publishing.service.gov.uk/media/6b29088ee5a4867a05ed29e3/PSWEBREPORT_21_12.ods",
+      "bytes": 10770,
+      "sha256": "f8fb165ce109ab341e331b0f12ecd876c365de2415f9931f12967aeea102fa3a"
+    },
+    {
+      "name": "annual tables 2020",
+      "url": "https://assets.publishing.service.gov.uk/media/5f217621e90e071a550ad273/Population_30June2020_Annual.ods",
+      "sha256": "56dbd5d56430193cf26679e0b534dea83e22d0afb0db8a7beac350f95ae74b4f"
+    },
+    {
+      "name": "annual tables 2026",
+      "url": "https://assets.publishing.service.gov.uk/media/6a69e0e116bc92f51e1a4310/prison-population-2026.ods",
+      "sha256": "6a3903869a9d3b5ad672cefa20f4f36572ab1de63b10be21a57818501ea15269"
+    }
+  ],
+  "note": "Address, size and sha256 of every weekly bulletin are in bulletins.csv."
+}
