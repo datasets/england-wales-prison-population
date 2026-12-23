@@ -78,7 +78,7 @@
           {
             "name": "population",
             "type": "integer",
-            "description": "People held in prison, sentenced or on remand.",
+            "description": "People held in prison: sentenced, on remand, and a small number of non-criminal prisoners.",
             "constraints": {
               "required": true,
               "minimum": 0
@@ -281,7 +281,7 @@
           {
             "name": "population",
             "type": "integer",
-            "description": "People held in prison, sentenced or on remand.",
+            "description": "People held in prison: sentenced, on remand, and a small number of non-criminal prisoners.",
             "constraints": {
               "required": true,
               "minimum": 0
@@ -344,8 +344,8 @@
   "views": [
     {
       "name": "population-against-capacity",
-      "title": "Prisons in England and Wales had about 2,900 spare places in December 2026, up from 700 in September 2024",
-      "description": "People in prison (black) and usable places (grey), weekly. On 9 September 2024 the population hit 88,900, the highest here, with about 700 places spare. The gap was narrower still in March 2014, at about 270. Numbers usually dip around Christmas. Usable places leave out a margin that has changed over time. Source: Ministry of Justice.",
+      "title": "Prisons in England and Wales had about 2,900 spare places in December 2026, up from 700 at the September 2024 peak",
+      "description": "People in prison (black) and usable places (grey), weekly. On 9 September 2024 the population hit 88,900, the highest here, with about 700 places spare. The gap was narrower still in March 2014 (about 270), October 2023 (560) and March 2024 (580). Numbers usually dip around Christmas. Usable places leave out a margin that has changed over time. Source: Ministry of Justice.",
       "resources": [
         "weekly"
       ],
