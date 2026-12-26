@@ -514,8 +514,9 @@
               "text": "People in prison",
               "color": "#111827",
               "dy": 20,
-              "align": "center",
-              "fontWeight": "bold"
+              "align": "right",
+              "fontWeight": "bold",
+              "dx": 8
             },
             "encoding": {
               "y": {
@@ -550,7 +551,7 @@
                 "filter": "datum.d === datum.last"
               },
               {
-                "calculate": "utcFormat(datum.d, '%-d %b %Y') + ':|' + format(round(datum.s / 100) * 100, ',') + ' spare places'",
+                "calculate": "utcFormat(datum.d, '%-d %b %Y') + ':|' + format(round(datum.s / 100) * 100, ',') + ' spare'",
                 "as": "lab"
               },
               {
