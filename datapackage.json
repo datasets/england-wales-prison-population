@@ -551,7 +551,7 @@
                 "filter": "datum.d === datum.last"
               },
               {
-                "calculate": "utcFormat(datum.d, '%-d %b %Y') + ':|' + format(round(datum.s / 100) * 100, ',') + ' spare'",
+                "calculate": "utcFormat(datum.d, '%b %Y') + ':|' + format(round(datum.s / 100) * 100, ',') + ' spare'",
                 "as": "lab"
               },
               {
